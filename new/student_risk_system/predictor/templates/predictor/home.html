@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Student Risk Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .header-title {
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        .result-box {
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4">
+                <h2 class="text-center header-title mb-4">🎓 AI Student Dropout Predictor</h2>
+                <p class="text-center text-muted">Enter student details to assess academic risk.</p>
+                
+                {% if result %}
+                <div class="result-box {% if 'Safe' in result %}alert-success{% else %}alert-danger{% endif %}">
+                    <h4>{{ result }}</h4>
+                    <p>Probability: {{ probability }}%</p>
+                </div>
+                {% endif %}
+
+                <form method="POST" class="mt-4">
+                    {% csrf_token %}
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Age at Enrollment</label>
+                            <input type="number" name="Age at enrollment" class="form-control" required value="18">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Gender</label>
+                            <select name="gender" class="form-select">
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Units Approved (2nd Sem)</label>
+                            <input type="number" name="units_approved" class="form-control" required placeholder="e.g. 5">
+                            <small class="text-muted">How many subjects passed?</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Grade Average (2nd Sem)</label>
+                            <input type="number" step="0.1" name="units_grade" class="form-control" required placeholder="e.g. 12.5">
+                            <small class="text-muted">Scale of 0-20</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Tuition Fees Up to Date?</label>
+                            <select name="tuition_fees" class="form-select">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Scholarship Holder?</label>
+                            <select name="scholarship" class="form-select">
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Is Debtor? (Has Loan)</label>
+                            <select name="debtor" class="form-select">
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Displaced (Living away)?</label>
+                            <select name="displaced" class="form-select">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">🚀 Predict Risk</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="text-center mt-3 text-muted">
+                <small>Powered by Machine Learning (Random Forest)</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
